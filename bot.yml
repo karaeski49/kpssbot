@@ -1,0 +1,30 @@
+name: KPSS Bot
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: kpssbot
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Haberleri kontrol et
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          KANAL: ${{ secrets.KANAL }}
+        run: python bot.py --once
+      - name: Durumu kaydet
+        run: |
+          git config user.name "kpss-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add seen.json
+          git diff --cached --quiet || (git commit -m "durum" && git push)
