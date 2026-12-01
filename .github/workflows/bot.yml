@@ -21,7 +21,7 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           KANAL: ${{ secrets.KANAL }}
-        run: python bot.py --son 1
+        run: python bot.py --once
       - name: Durumu kaydet
         run: |
           git config user.name "kpss-bot"
